@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Talking Books — Offline reading and narration for Android</title>
+  <meta name="description" content="Listen to books, documents and photos offline. Try Hindi, English and Punjabi narration, explore character voices and download the free Android app.">
+  <meta name="theme-color" content="#fffaf4">
+  <meta property="og:title" content="Talking Books — Every page has a voice">
+  <meta property="og:description" content="An offline Android reader for your books, documents and photos. Listen to a sample in Hindi, English or Punjabi.">
+  <meta property="og:image" content="https://vijayxprty.github.io/talking-books-android/assets/listener.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/book.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fraunces.ttf" type="font/ttf" crossorigin>
+  <link rel="preload" as="image" href="assets/listener.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="android" viewBox="0 0 32 32"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M1 24c.5-8.1 6.9-14 15-14s14.5 5.9 15 14H1Zm9-5a1.45 1.45 0 1 0 0-2.9A1.45 1.45 0 0 0 10 19Zm12 0a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9Z"/></g><path d="m6.5 5.5 4 7m15-7-4 7" stroke-width="1.8"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.17c-3.24.71-3.93-1.36-3.93-1.36-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.71.08-.71 1.18.08 1.8 1.19 1.8 1.19 1.04 1.79 2.74 1.28 3.41.98.1-.76.41-1.28.74-1.57-2.58-.29-5.3-1.3-5.3-5.74 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.2 1.19a11.16 11.16 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.07.75.82 1.2 1.85 1.2 3.12 0 4.45-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.1q0-2 1.8-1l13 7.8q1.7 1.1 0 2.2l-13 7.8Q6 22 6 20Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 0 1 18 0v5M3 15a3 3 0 0 1 3-3h2v9H6a3 3 0 0 1-3-3Zm18 0a3 3 0 0 0-3-3h-2v9h2a3 3 0 0 0 3-3Z"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand"><img src="assets/book.svg" alt="" width="44" height="44">Talking Books</a>
+    <nav id="links" aria-label="Main"><a href="#features">Features</a><a href="#listen">Listen</a><a href="#languages">Languages</a><a href="#faq">FAQ</a></nav>
+    <a class="git" href="https://github.com/vijayxprty/talking-books-android"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button id="toggle" aria-controls="links" aria-label="Menu" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <img class="landscape" src="assets/listener.jpg" alt="A reader wearing purple headphones with an open book in the mountains at sunset." width="2042" height="770" fetchpriority="high">
+    <div class="wrap">
+      <h1 id="headline">Every page<br>has a <span>voice.<svg viewBox="0 0 242 23" aria-hidden="true" preserveAspectRatio="none"><path fill="#f6b52d" stroke="none" d="M2 15Q92 -9 224 8C244 11 246 16 235 15Q114 7 8 21Q-2 22 2 15Z"/><path stroke="#ef9d16" opacity=".68" stroke-width="1.3" d="M2 20Q113 -3 234 12"/></svg></span></h1>
+      <p>Turn books, documents and photos into speech. Listen offline in Hindi, English and more.</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/vijayxprty/talking-books-android/releases/download/v3.0/Talking-Books-3.0.apk"><svg aria-hidden="true"><use href="#android"/></svg>Download for Android</a>
+        <a class="try" href="#listen"><svg aria-hidden="true"><use href="#headphones"/></svg>Hear a sample</a>
+      </div>
+      <div class="meta">Free <b>·</b> Android 11+ <b>·</b> 1.77 GB <b>·</b> <a href="#install">Install guide</a></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="player" id="listen" aria-label="Narration sample">
+      <div class="track">
+        <div class="cover" aria-hidden="true"></div>
+        <div><h2>The Little Bookshop</h2><p id="voice">Story · Voice F3</p></div>
+      </div>
+      <button id="playButton" aria-label="Play story sample" class="disc"><svg aria-hidden="true"><use href="#play"/></svg></button>
+      <div class="scrub">
+        <div id="bars" aria-hidden="true"></div>
+        <input id="seek" aria-label="Sample position" type="range" min="0" step=".01" max="18.45" value="0">
+      </div>
+      <div class="clock"><span id="elapsed">0:00</span> / <span id="duration">0:18</span></div>
+      <label class="select"><svg aria-hidden="true"><use href="#globe"/></svg><select id="sample" aria-label="Sample language"><option value="hindi">Hindi</option><option value="english">English</option><option value="punjabi">Punjabi</option></select><svg aria-hidden="true"><use href="#down"/></svg></label>
+      <audio id="audio" preload="none" src="assets/hindi.wav"></audio>
+      <div id="alert" role="status"></div>
+      <noscript><audio controls preload="none" src="assets/hindi.wav"></audio><a href="assets/english.wav">English audio</a> · <a href="assets/punjabi.wav">Punjabi audio</a></noscript>
+    </section>
+    <details class="transcript">
+      <summary>Sample text &amp; voice details <svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <div><p id="script" lang="hi"></p><p id="credit"></p><p>These are machine-generated samples made with the app’s offline speech engine. Your phone may take longer to prepare a passage.</p></div>
+    </details>
+  </div>
+
+  <section id="features" class="wrap section">
+    <div class="intro"><span class="eyebrow">Features</span><h2>More ways to read</h2></div>
+    <div class="grid">
+      <article>
+        <div class="art" aria-hidden="true"></div>
+        <h3>Your whole library</h3>
+        <p>Open a PDF, a Word file or a photo. Paste a story or share a document straight from another app.</p>
+        <details><summary>Library &amp; reading tools</summary><div>
+          <p>Import text and scanned PDFs, DOCX, unlocked Word 97–2003 DOC, TXT, JPG and PNG. Follow indexing, cancel it or retry a PDF with full text recognition. Use unlocked files. Plain text files are limited to 10 MiB. Word uses the body, tables and stored breaks, so pages can differ from the printed copy.</p>
+          <p>Resume with Listen again. Search titles, sort, filter by file type, pin, favourite, rename, change a cover or remove an item. Each book keeps its own listening position, bookmarks and conversation.</p>
+          <p>Adjust type size, spacing and page colour. Use Light, Paper or Night. Switch a PDF between flowing text and the original pages, trim margins or pinch to zoom. Save highlights, add notes and export them with page references. Return to saved passages from the Bookmarks tab.</p>
+        </div></details>
+      </article>
+      <article>
+        <div class="art" aria-hidden="true"></div>
+        <h3>A voice for each character</h3>
+        <p>Choose a single narrator or give each character a voice. Preview the dialogue and decide who speaks each line.</p>
+        <details><summary>Voices &amp; expression</summary><div>
+          <p>Under Book voices, start with suggested names or add your own. Give a character Hindi and English voices, add aliases and fix a missed line with Who speaks here? Ambiguous dialogue often needs a correction.</p>
+          <p>Adjust pitch, pace and expression strength. Try neutral, gentle, happy, sad, angry or excited, or let punctuation and dialogue cues guide delivery. Optional breaths and laughter are short sound effects.</p>
+          <p>Preview and save defaults, customise sentence gaps, switch Story phrasing on or off and teach the reader pronunciations. Changes to a paused clip apply at the next passage. Replay the sentence to hear them sooner.</p>
+        </div></details>
+      </article>
+      <article>
+        <div class="art" aria-hidden="true"></div>
+        <h3>Scan and listen</h3>
+        <p>Take a picture of a page or choose a screenshot. Correct the text, then listen to the original or its translation.</p>
+        <details><summary>Camera &amp; recognition</summary><div>
+          <p>Tap Scan to open your camera, or choose a saved image. Check the detected language, edit missed letters or restore the first scan. Each version has its own Listen, Copy and Save actions. A saved scan includes a thumbnail. A saved translation is a separate text entry.</p>
+          <p>Scan recognises printed Latin, Devanagari and Korean scripts. For scanned books, Hindi and English work best. Shadows, handwriting, columns, small print and unusual fonts can change words or reading order. Punjabi camera recognition is unavailable.</p>
+        </div></details>
+      </article>
+      <article>
+        <div class="art" aria-hidden="true"></div>
+        <h3>Ask your book</h3>
+        <p>Ask in Hindi, Hinglish or English. Follow an answer back to its page, or catch up with a summary up to the page you choose.</p>
+        <details><summary>Search &amp; answers</summary><div>
+          <p>Try “Banaras” to find <span lang="hi">बनारस</span>. Jump from a match to the passage. Type a question or use the microphone in Hindi or English. Listen to the answer separately from book playback.</p>
+          <p>Search, summaries and linked sources use the original document. Local matching can follow some explicit connections across two passages. It can miss paraphrases, confuse speakers and leave important details out. Check the linked text before relying on an answer.</p>
+        </div></details>
+      </article>
+      <article>
+        <div class="art" aria-hidden="true"></div>
+        <h3>Listen in another language</h3>
+        <p>Hear an English book in Hindi, or the other way round. Keep the original alongside each translated passage.</p>
+        <details><summary>Translation &amp; practice</summary><div>
+          <p>Open Reading tools, then Listen in another language. Switching tracks restarts that passage. Bookmarks remember the listening language. Hindi and English tracks can keep the cast. Other translations use one narrator. If a passage fails, the app flags it and reads the original.</p>
+          <p>Tap Translate this passage in Reading tools. For a quick translation outside a book, type, paste, scan or select a picture in Translate. Correct the source language, swap languages, copy or save. Pairs without English go through English, so double-check names, numbers, negatives and poetry.</p>
+          <p>Practise with six themed lessons and 24 phrases per supported practice language. Listen, answer in Hindi or English, review misses and pick up where you left off. Lessons use a fixed phrasebook.</p>
+        </div></details>
+      </article>
+      <article>
+        <div class="art" aria-hidden="true"></div>
+        <h3>Verse Studio</h3>
+        <p>Give a story room to breathe, pause between stanzas, repeat a sher’s opening line or try a melody with your own words.</p>
+        <details><summary>Story, Poem, Shayari &amp; Sing</summary><div>
+          <p>Open More → Poetry &amp; singing. Paste your lines or try a built-in sample. Preview and save Hindi and English voices, pace and pauses separately for each style. To use characters in Story or Poem, first assign multiple voices in a book. Then open Reading tools → Poetry &amp; singing from that book.</p>
+          <p>Story varies the timing around dialogue and questions. Poem follows line breaks and stanzas. Shayari pairs lines into couplets with an optional opening repeat. Punjabi shares Hindi timing and uses one voice.</p>
+          <p>Sing fits a synthetic vocal to a Lullaby or Folk tune. It stretches vowels, glides between notes and adds vibrato. Expect a solo voice with no instruments. Short, open vowels work best. Fast lyrics can sound uneven.</p>
+        </div></details>
+      </article>
+    </div>
+  </section>
+
+  <section id="tour" aria-labelledby="tour-title">
+    <div class="tour-body wrap">
+      <div class="phone"><img id="screen" loading="lazy" width="800" height="1720" src="assets/read.png" alt="Talking Books reader on Android"></div>
+      <div class="tour-copy">
+        <span class="eyebrow">Inside the app</span><h2 id="tour-title">See it in action</h2>
+        <div class="panels">
+          <details name="tour" open data-screen="read"><summary>Read along</summary><div><p>Follow the highlighted passage and estimated word position. Jump to a page, play just that page, seek on the waveform, skip ten seconds or move back and forth by sentence. Pause to save the time in the current passage, then resume or start over.</p></div></details>
+          <details name="tour" data-screen="cast"><summary>Meet the cast</summary><div><p>Try ten built-in Supertonic voices for Hindi and English and six extra English Phonon speakers for character performances. Change one role without changing how another book sounds.</p>
+            <p class="line" lang="hi">माया ने हँसकर कहा, “देखो रवि, मेरी कागज़ की नाव!” रवि गुस्से में चिल्लाया, “अरे, वो तो मेरी चिट्ठी थी!”</p>
+            <div class="clips"><button type="button" data-clip="solo" aria-label="Play One narrator"><svg aria-hidden="true"><use href="#play"/></svg>One narrator</button><button type="button" data-clip="cast" aria-label="Play Full cast"><svg aria-hidden="true"><use href="#play"/></svg>Full cast</button></div></div></details>
+          <details name="tour" data-screen="scan"><summary>Compare two languages</summary><div><p>Play the original, then the translation. Correct names or accents in the original, translate again, then save either version to your library.</p></div></details>
+          <details name="tour" data-screen="verse"><summary>Compare Verse Studio styles</summary><div><p>Hear the same two lines in four styles. Listen for the pause before the question in Shayari and the held vowels in Sing.</p>
+            <p class="line" lang="hi">चाँद निकला, रात ने गाना गाया।<br>क्या आपने भी सुना?</p>
+            <div class="clips"><button type="button" data-clip="studio-story" aria-label="Play Story"><svg aria-hidden="true"><use href="#play"/></svg>Story</button><button type="button" data-clip="studio-poem" aria-label="Play Poem"><svg aria-hidden="true"><use href="#play"/></svg>Poem</button><button type="button" data-clip="studio-shayari" aria-label="Play Shayari"><svg aria-hidden="true"><use href="#play"/></svg>Shayari</button><button type="button" data-clip="studio-sing" aria-label="Play Sing"><svg aria-hidden="true"><use href="#play"/></svg>Sing</button></div></div></details>
+        </div>
+        <audio id="demo" preload="none"></audio>
+        <p id="clipStatus" role="status"></p>
+        <p class="caption">Real app screens and synthetic audio from Android emulators. All stories shown here are examples.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages" class="wrap section">
+    <div class="intro"><span class="eyebrow">Languages</span><h2>What can I listen to?</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Language</th><th>Listen</th><th>Translate</th><th>Practise</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hindi &amp; English</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Punjabi <small>Gurmukhi</small></th><td>One voice</td><td>Draft</td><td>Yes</td></tr>
+        <tr><th scope="row">French, Spanish &amp; Korean</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Italian, Portuguese &amp; Romanian</th><td>Yes</td><td>Yes</td><td>—</td></tr>
+        <tr><th scope="row">Catalan</th><td>—</td><td>Text only</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">For Punjabi, paste Gurmukhi or open a PDF with selectable text. Practice includes Roman pronunciation hints. For questions about a book, use Hindi, Hinglish or English. Search and translation quality vary by language.</p>
+  </section>
+  <section class="faq section" id="faq">
+    <div class="wrap faq-inner">
+      <div><span class="eyebrow">FAQ</span><h2>Before you<br> press play</h2></div>
+      <div class="questions">
+        <details><summary>Which devices have been tested?</summary><div><p>This APK was installed and tested offline on Android 11 and Android 17 emulators using x86-64. Some Android 17 emulator system services and the launcher stalled during testing. The app’s automated checks completed. This build also includes 64-bit ARM libraries. Performance on physical phones has not been verified. Devices with a 32-bit version of Android cannot install this build.</p></div></details>
+        <details><summary>Is it free and offline?</summary><div><p>Yes, for noncommercial use. The APK contains the models for reading, recognition and translation. After installation there’s no account, subscription or model download. Optional Android system voices may need language data installed separately.</p></div></details>
+        <details><summary>Where do my books and recordings go?</summary><div><p>The app keeps imported text, saved conversations, reading positions and recent narration locally. It keeps a private copy of imported PDFs to show their original pages. The bundled recogniser processes microphone commands and questions in memory without saving a recording. This build has no internet permission. Your camera, document picker and other system services have their own policies. Exported notes remain wherever you save them.</p><p><a href="assets/terms.txt">Read the privacy and component notices</a></p></div></details>
+        <details><summary>Can I listen with the screen locked?</summary><div><p>Turn on More → Background listening first. Use your headset or lock-screen controls. Closing the task stops playback. The microphone stays off in the background. Choose a sleep timer from 5 to 60 minutes. In the app, microphone commands can pause, stop or navigate. Speech recognition depends on microphone permission, background noise and language. A bundled recogniser is available if system recognition is unavailable.</p></div></details>
+        <details><summary>Why does the first passage take time?</summary><div><p>Your phone creates the sound locally. Longer passages and a change of character voice can take several seconds or cause gaps. Wait for the preparation indicator. Recently played passages can be quicker to replay. Try one narrator on a slower device.</p><p>In the book reader, choose a pace from 0.75× to 1.35× and adjust the pause between sentences. Verse Studio uses 0.75× to 1.25×. Synthetic voices can mispronounce names, switch accents or miss the feeling in a line.</p></div></details>
+        <details><summary>Will my existing library carry over?</summary><div><p>This public edition installs alongside private review versions and starts with an empty library. Keep your previous app installed to retain its books, bookmarks, settings and reading positions. You can import the original files again here. Clearing app data or uninstalling can remove local reading history.</p></div></details>
+        <details><summary>Can I share the generated audio?</summary><div><p>Only use material you have the rights to share. Disclose that the audio is machine-generated. The Punjabi MMS model is licensed for noncommercial use under CC BY-NC 4.0. Supertonic 3 is subject to paragraph 5 and Attachment A of the included Open RAIL-M licence. Check the full restrictions before use or redistribution.</p><p><a href="assets/terms.txt">View all model terms and credits</a></p></div></details>
+      </div>
+    </div>
+  </section>
+  <section id="install" class="section wrap">
+    <img src="assets/book.svg" alt="" width="72" height="72" loading="lazy">
+    <h2>Take a story with you</h2>
+    <p>Talking Books 3.0 for 64-bit Android 11 and newer<br>ARM64 or x86-64 <b>·</b> Signed APK <b>·</b> 1.77 GB</p>
+    <a class="primary" href="https://github.com/vijayxprty/talking-books-android/releases/download/v3.0/Talking-Books-3.0.apk"><svg aria-hidden="true"><use href="#android"/></svg>Download for Android</a>
+    <p class="legal">Free for noncommercial use. <a href="assets/terms.txt">Model terms and restrictions</a> apply.</p>
+    <div class="instructions">
+      <h3>How to install</h3>
+      <ol>
+        <li>Leave extra storage for installation, voices and temporary audio. Download the full APK from this page or <a href="https://github.com/vijayxprty/talking-books-android/releases/tag/v3.0">GitHub Releases</a>.</li>
+        <li>Open <strong>Talking-Books-3.0.apk</strong> in Downloads. If Android asks, allow this source to install apps only if you trust it. Tap Install. You can switch that permission off again afterwards.</li>
+        <li>Open Talking Books, tap <strong>+</strong> and choose a document. Keep any private edition installed to retain its library.</li>
+      </ol>
+      <details><summary>Verify the APK</summary><div><p>File size in bytes &nbsp; <strong>1,765,937,721</strong><br>Package &nbsp; <strong>org.talkingbooks.android</strong></p><p>SHA-256</p><code>09a1665f1bb71646c856a0709e8ad5920215e51ca53cea2f8b05cc794b12a6eb</code></div></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a href="#top" class="brand"><img src="assets/book.svg" alt="" width="34" height="34">Talking Books</a>
+  <a href="assets/terms.txt">Privacy &amp; licences</a><a href="assets/fraunces-license.txt">Display font</a><a href="https://github.com/vijayxprty/talking-books-android">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div></footer>
+</body>
+</html>
