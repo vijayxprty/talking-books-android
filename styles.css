@@ -189,12 +189,38 @@ footer .wrap{gap:30px;padding:37px 0;font-size:14px;color:var(--muted);flex-wrap
 footer .brand{font-size:19px;margin-right:auto;color:var(--ink);gap:9px}
 .clips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .clips button{display:flex;gap:6px;align-items:center;font-size:14px;line-height:1;background:#fff;color:var(--deep);border-radius:30px;font-weight:700;padding:12px 14px 12px 12px;min-height:44px}
-.clips button[aria-pressed=true],.clips button:hover{background:var(--violet);color:white}
+.clips button.active,.clips button:hover{background:var(--violet);color:white}
 .clips svg{height:16px;width:16px}
 .panels .line{padding-left:13px;border-left:3px solid #bc9eee;line-height:1.6;font-size:18px;color:var(--ink)}
 .caption,#clipStatus{font-size:13px;color:#675882;margin-top:18px;line-height:1.55}
 #clipStatus:empty{display:none}
 #clipStatus{font-weight:700}
+#narration{max-width:1020px;margin:57px auto 0;text-align:center;padding-bottom:48px;border-bottom:1px solid var(--rule)}
+#narration h2{font-size:clamp(33px,3.6vw,50px)}
+#narration>p{max-width:680px;margin:16px auto 0;color:var(--muted);text-wrap:pretty}
+#narration strong{color:var(--ink)}
+.spread{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,#f7f3ff 45%,#f3edff 48%,#e8dffc 49.92%,#d4c4f4 50%,#efe7ff 50.2%,#f7f3ff 54%);border-radius:10px 24px 24px 10px;margin:26px 0 0}
+.passage{display:flex;flex-direction:column;padding:32px clamp(26px,3vw,48px);text-align:left}
+.passage h3{display:flex;align-items:center;gap:12px;font-size:24px}
+.passage h3 span{color:var(--muted);font:700 14px/1.5 Manrope,system-ui,sans-serif;letter-spacing:0}
+.passage p{font:21px/1.6 Georgia,serif;flex:1;margin-top:16px;text-wrap:pretty}
+.passage p:lang(hi){font:21px/1.65 "Noto Serif Devanagari","Kohinoor Devanagari",serif}
+.passage .clips{margin-top:20px;gap:10px}
+.passage button{min-width:96px;justify-content:center;gap:10px;font-size:16px}
+.passage button:last-child{color:white;background:var(--violet)}
+.passage button:last-child:hover,.passage button.active{color:white;background:var(--deep)}
+.passage button.active{outline:2px solid var(--deep);outline-offset:2px}
+.passage button:focus-visible{outline:3px solid #ad5a00;outline-offset:4px}
+.passage .clip-feedback{flex:none;font:700 13px/1.4 Manrope,system-ui,sans-serif;color:var(--deep);height:0;margin-top:0;position:relative;top:6px}
+.passage .clip-feedback:has(a){height:auto;padding-bottom:6px}
+#narration p.caption{max-width:600px}
+.scene{background:#faf8ff;border-radius:20px;max-width:640px;margin:24px auto}
+.scene summary{padding:16px 24px;color:var(--deep);gap:15px}
+.scene .passage{padding:6px 24px 24px}
+.scene .passage h3{flex-wrap:wrap}
+.scene .passage p.caption{font:13px/1.6 Manrope,system-ui,sans-serif;margin-top:30px}
+.scene .passage button{white-space:nowrap;min-width:104px}
+.scene summary:after{flex:none}
 @media(min-width:1800px){
   .wrap{max-width:1440px}
   .hero .wrap{min-height:43vw}
@@ -246,6 +272,13 @@ footer .brand{font-size:19px;margin-right:auto;color:var(--ink);gap:9px}
   .gift{padding-inline:20px}
 }
 @media(max-width:760px){
+  #narration{max-width:530px;margin-top:35px;padding-bottom:34px}
+  .spread{grid-template-columns:1fr;background:#f7f3ff;border-radius:18px;margin-top:22px}
+  .passage{padding:24px 24px 32px}
+  .passage+.passage{border-top:1px solid #d7cfee}
+  .passage p,.passage p:lang(hi){font-size:19px;margin-top:12px}
+  .passage .clips{margin-top:16px}
+  .passage button{flex:1;min-width:82px}
   .bar{height:68px;gap:12px}
   #toggle{display:grid;width:44px;height:44px;margin-right:-10px}
   #toggle svg{width:24px;height:24px}

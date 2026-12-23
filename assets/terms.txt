@@ -59,7 +59,9 @@ https://huggingface.co/gitmodelmujtaba/mms-tts-pan-onnx
 Revision 9d6b0952689a21b11b675f87c36ece6523655241. The conversion is packaged as pa.onnx. Talking Books adapted the tokenizer to Java. Credit the original authors and conversion, identify changes and retain the licence when sharing. Supplied without warranties to the extent permitted by law.
 
 Acoustic cues • Talking Books
-The four generated breath and laughter clips were selected, trimmed and encoded as mono PCM for the app. They are stored locally as mair, mshort, mlaugh and flaugh in assets/perform. The app mixes these short sound effects during character playback.
+In 3.2, ten additional short synthetic inhalations in assets/perform/inhale were generated locally with Supertonic 3 using one of its built-in voices for each clip. They were trimmed, faded and levelled for offline playback. Story phrasing can include these clips. Soft breaths can be disabled in Voice & pace. Character voices have a separate breath control.
+
+The four original generated breath and laughter clips were selected, trimmed and encoded as mono PCM for the app. They are stored locally as mair, mshort, mlaugh and flaugh in assets/perform. The app mixes these short sound effects during character playback.
 
 2. RECOGNITION, LANGUAGE MODELS AND TRANSLATION
 

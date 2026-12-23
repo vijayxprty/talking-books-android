@@ -161,22 +161,26 @@ panels.forEach(panel=>panel.addEventListener('toggle',()=>{
 
 const demo=byId('demo');
 const clipStatus=byId('clipStatus');
+const clipStatuses=document.querySelectorAll('.clip-feedback, #clipStatus');
 let clipButton=null;
 let clipNumber=0;
+const clipTitle=button=>button.textContent.trim()+(button.dataset.language?' in '+button.dataset.language:'');
 function stopClip(){
   clipNumber++;
   demo.pause();
   if(clipButton){
     clipButton.querySelector('use').setAttribute('href','#play');
-    clipButton.setAttribute('aria-pressed','false');
-    clipButton.setAttribute('aria-label','Play '+clipButton.textContent);
+    clipButton.classList.remove('active');
+    clipButton.setAttribute('aria-label','Play '+clipTitle(clipButton));
     clipButton=null;
   }
-  clipStatus.textContent='';
+  clipStatuses.forEach(status=>status.replaceChildren());
 }
 demo.addEventListener('ended',stopClip);
+byId('dialogue').addEventListener('toggle',event=>{
+  if(!event.target.open && clipButton && event.target.contains(clipButton)) stopClip();
+});
 document.querySelectorAll('[data-clip]').forEach(button=>{
-  button.setAttribute('aria-pressed','false');
   button.addEventListener('click',()=>{
     const repeat=clipButton===button;
     stopClip();
@@ -185,19 +189,23 @@ document.querySelectorAll('[data-clip]').forEach(button=>{
     intended=false;
     audio.pause();
     state('paused');
-    const title=button.textContent;
+    const status=button.closest('.passage')?.querySelector('.clip-feedback')||clipStatus;
+    const title=clipTitle(button);
     clipButton=button;
-    button.querySelector('use').setAttribute('href','#pause');
-    button.setAttribute('aria-pressed','true');
+    button.querySelector('use').setAttribute('href','#stop');
+    button.classList.add('active');
     button.setAttribute('aria-label','Stop '+title);
-    clipStatus.textContent='Loading '+title+'…';
+    status.textContent='Loading '+title+'…';
     demo.src='assets/'+button.dataset.clip+'.wav';
     demo.play().then(()=>{
-      if(session===clipNumber)clipStatus.textContent='Playing · '+title+' · Hindi';
+      if(session===clipNumber)status.textContent='Playing '+title+(button.dataset.language?'':' in Hindi');
     }).catch(()=>{
       if(session===clipNumber){
         stopClip();
-        clipStatus.textContent='Could not play the clip. Check your connection and try again.';
+        const link=document.createElement('a');
+        link.href=demo.src;
+        link.textContent='Open the audio file';
+        status.replaceChildren('Could not play '+title+'. ', link);
       }
     });
   });
