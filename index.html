@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Talking Books — Offline reading and narration for Android</title>
-  <meta name="description" content="Listen to books, documents and photos offline. Try Hindi, English and Punjabi narration, explore character voices and download the free Android app.">
+  <title>Talking Books 3.1 — Offline reading and narration for Android</title>
+  <meta name="description" content="Listen to books, documents and photos offline. Try Hindi, English and Punjabi narration, explore character voices and download Talking Books 3.1 for Android.">
   <meta name="theme-color" content="#fffaf4">
-  <meta property="og:title" content="Talking Books — Every page has a voice">
+  <link rel="canonical" href="https://vijayxprty.github.io/talking-books-android/">
+  <meta property="og:url" content="https://vijayxprty.github.io/talking-books-android/">
+  <meta property="og:title" content="Talking Books 3.1 — Every page has a voice">
   <meta property="og:description" content="An offline Android reader for your books, documents and photos. Listen to a sample in Hindi, English or Punjabi.">
   <meta property="og:image" content="https://vijayxprty.github.io/talking-books-android/assets/listener.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/book.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/fraunces.ttf" type="font/ttf" crossorigin>
   <link rel="preload" as="image" href="assets/listener.jpg">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="styles.css?v=31">
+  <script defer src="site.js?v=31"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -33,7 +35,7 @@
 <header>
   <div class="wrap bar">
     <a href="#top" class="brand"><img src="assets/book.svg" alt="" width="44" height="44">Talking Books</a>
-    <nav id="links" aria-label="Main"><a href="#features">Features</a><a href="#listen">Listen</a><a href="#languages">Languages</a><a href="#faq">FAQ</a></nav>
+    <nav id="links" aria-label="Main"><a href="#features">Features</a><a href="#listen">Listen</a><a href="#languages">Languages</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav>
     <a class="git" href="https://github.com/vijayxprty/talking-books-android"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
     <button id="toggle" aria-controls="links" aria-label="Menu" aria-expanded="false"><svg><use href="#menu"/></svg></button>
   </div>
@@ -45,10 +47,10 @@
       <h1 id="headline">Every page<br>has a <span>voice.<svg viewBox="0 0 242 23" aria-hidden="true" preserveAspectRatio="none"><path fill="#f6b52d" stroke="none" d="M2 15Q92 -9 224 8C244 11 246 16 235 15Q114 7 8 21Q-2 22 2 15Z"/><path stroke="#ef9d16" opacity=".68" stroke-width="1.3" d="M2 20Q113 -3 234 12"/></svg></span></h1>
       <p>Turn books, documents and photos into speech. Listen offline in Hindi, English and more.</p>
       <div class="actions">
-        <a class="primary" href="https://github.com/vijayxprty/talking-books-android/releases/download/v3.0/Talking-Books-3.0.apk"><svg aria-hidden="true"><use href="#android"/></svg>Download for Android</a>
+        <a class="primary" href="https://github.com/vijayxprty/talking-books-android/releases/download/v3.1/Talking-Books-3.1.apk"><svg aria-hidden="true"><use href="#android"/></svg>Download for Android</a>
         <a class="try" href="#listen"><svg aria-hidden="true"><use href="#headphones"/></svg>Hear a sample</a>
       </div>
-      <div class="meta">Free <b>·</b> Android 11+ <b>·</b> 1.77 GB <b>·</b> <a href="#install">Install guide</a></div>
+      <div class="meta">Free <b>·</b> v3.1 <b>·</b> Android 11+ <b>·</b> 1.77 GB <b>·</b> <a href="#install">Install guide</a></div>
     </div>
   </section>
 
@@ -153,6 +155,7 @@
           <details name="tour" data-screen="verse"><summary>Compare Verse Studio styles</summary><div><p>Hear the same two lines in four styles. Listen for the pause before the question in Shayari and the held vowels in Sing.</p>
             <p class="line" lang="hi">चाँद निकला, रात ने गाना गाया।<br>क्या आपने भी सुना?</p>
             <div class="clips"><button type="button" data-clip="studio-story" aria-label="Play Story"><svg aria-hidden="true"><use href="#play"/></svg>Story</button><button type="button" data-clip="studio-poem" aria-label="Play Poem"><svg aria-hidden="true"><use href="#play"/></svg>Poem</button><button type="button" data-clip="studio-shayari" aria-label="Play Shayari"><svg aria-hidden="true"><use href="#play"/></svg>Shayari</button><button type="button" data-clip="studio-sing" aria-label="Play Sing"><svg aria-hidden="true"><use href="#play"/></svg>Sing</button></div></div></details>
+          <details name="tour" data-screen="about"><summary>About &amp; support</summary><div><p>In version 3.1, open <strong>More → Settings → About &amp; support</strong> to find the developer, visit Instagram or send a personal gift. Every feature stays free.</p><p><a href="#support">View the same options here</a></p></div></details>
         </div>
         <audio id="demo" preload="none"></audio>
         <p id="clipStatus" role="status"></p>
@@ -179,12 +182,13 @@
     <div class="wrap faq-inner">
       <div><span class="eyebrow">FAQ</span><h2>Before you<br> press play</h2></div>
       <div class="questions">
-        <details><summary>Which devices have been tested?</summary><div><p>This APK was installed and tested offline on Android 11 and Android 17 emulators using x86-64. Some Android 17 emulator system services and the launcher stalled during testing. The app’s automated checks completed. This build also includes 64-bit ARM libraries. Performance on physical phones has not been verified. Devices with a 32-bit version of Android cannot install this build.</p></div></details>
-        <details><summary>Is it free and offline?</summary><div><p>Yes, for noncommercial use. The APK contains the models for reading, recognition and translation. After installation there’s no account, subscription or model download. Optional Android system voices may need language data installed separately.</p></div></details>
-        <details><summary>Where do my books and recordings go?</summary><div><p>The app keeps imported text, saved conversations, reading positions and recent narration locally. It keeps a private copy of imported PDFs to show their original pages. The bundled recogniser processes microphone commands and questions in memory without saving a recording. This build has no internet permission. Your camera, document picker and other system services have their own policies. Exported notes remain wherever you save them.</p><p><a href="assets/terms.txt">Read the privacy and component notices</a></p></div></details>
+        <details><summary>Which devices have been tested?</summary><div><p>This APK was installed and tested offline on Android 11 and Android 17 emulators using x86-64. All 18 Android 11 and 20 Android 17 app tests passed. A separate update from public 3.0 on Android 11 preserved the test book, bookmark and exact pause position. Some Google services stalled on the Android 17 emulator. We saw no crashes or app freezes in the Talking Books logs. This build also includes 64-bit ARM libraries. Performance on physical phones has not been verified. Devices with a 32-bit version of Android cannot install this build.</p></div></details>
+        <details><summary>Is it free and offline?</summary><div><p>Yes, for noncommercial use. The APK contains the models for reading, recognition and translation. After installation there’s no account, subscription or model download. Only optional external actions such as opening Instagram or using your UPI app may need a connection. Optional Android system voices may need language data installed separately.</p></div></details>
+        <details><summary>Where do my books and recordings go?</summary><div><p>The app keeps imported text, saved conversations, reading positions and recent narration locally. It keeps a private copy of imported PDFs to show their original pages. The bundled recogniser processes microphone commands and questions in memory without saving a recording. This build has no internet permission. Your camera, document picker and other system services have their own policies. If you open Instagram or a payment app, Talking Books sends only the profile or payment link. Your books stay on your device. Exported notes remain wherever you save them.</p><p><a href="assets/terms.txt">Read the privacy and component notices</a></p></div></details>
         <details><summary>Can I listen with the screen locked?</summary><div><p>Turn on More → Background listening first. Use your headset or lock-screen controls. Closing the task stops playback. The microphone stays off in the background. Choose a sleep timer from 5 to 60 minutes. In the app, microphone commands can pause, stop or navigate. Speech recognition depends on microphone permission, background noise and language. A bundled recogniser is available if system recognition is unavailable.</p></div></details>
         <details><summary>Why does the first passage take time?</summary><div><p>Your phone creates the sound locally. Longer passages and a change of character voice can take several seconds or cause gaps. Wait for the preparation indicator. Recently played passages can be quicker to replay. Try one narrator on a slower device.</p><p>In the book reader, choose a pace from 0.75× to 1.35× and adjust the pause between sentences. Verse Studio uses 0.75× to 1.25×. Synthetic voices can mispronounce names, switch accents or miss the feeling in a line.</p></div></details>
-        <details><summary>Will my existing library carry over?</summary><div><p>This public edition installs alongside private review versions and starts with an empty library. Keep your previous app installed to retain its books, bookmarks, settings and reading positions. You can import the original files again here. Clearing app data or uninstalling can remove local reading history.</p></div></details>
+        <details><summary>Will my existing library carry over?</summary><div><p>If you already use public 3.0, install 3.1 on top of it and choose Update. This keeps your library, bookmarks, settings and saved positions on the same phone. Private review builds have their own storage. Keep those installed if you need their data. Uninstalling or clearing app storage can remove local reading history.</p></div></details>
+        <details><summary>How does developer support work?</summary><div><p>Open <strong>More → Settings → About &amp; support</strong> or use the <a href="#support">support section</a> below. The button and QR code use the same UPI ID. The developer credit is Vijay Mamta Sahani and the recipient in the link is Vijay Kumar. Confirm the name and amount in your UPI app. If anything looks wrong, cancel there.</p><p>Opening the link does not transfer money. Only your payment app can confirm a transaction. Talking Books never asks for a PIN, reads your payment history or unlocks features in exchange for a gift.</p></div></details>
         <details><summary>Can I share the generated audio?</summary><div><p>Only use material you have the rights to share. Disclose that the audio is machine-generated. The Punjabi MMS model is licensed for noncommercial use under CC BY-NC 4.0. Supertonic 3 is subject to paragraph 5 and Attachment A of the included Open RAIL-M licence. Check the full restrictions before use or redistribution.</p><p><a href="assets/terms.txt">View all model terms and credits</a></p></div></details>
       </div>
     </div>
@@ -192,23 +196,55 @@
   <section id="install" class="section wrap">
     <img src="assets/book.svg" alt="" width="72" height="72" loading="lazy">
     <h2>Take a story with you</h2>
-    <p>Talking Books 3.0 for 64-bit Android 11 and newer<br>ARM64 or x86-64 <b>·</b> Signed APK <b>·</b> 1.77 GB</p>
-    <a class="primary" href="https://github.com/vijayxprty/talking-books-android/releases/download/v3.0/Talking-Books-3.0.apk"><svg aria-hidden="true"><use href="#android"/></svg>Download for Android</a>
+    <p>Talking Books 3.1 for 64-bit Android 11 and newer<br>ARM64 or x86-64 <b>·</b> Signed APK <b>·</b> 1.77 GB</p>
+    <a class="primary" href="https://github.com/vijayxprty/talking-books-android/releases/download/v3.1/Talking-Books-3.1.apk"><svg aria-hidden="true"><use href="#android"/></svg>Download for Android</a>
     <p class="legal">Free for noncommercial use. <a href="assets/terms.txt">Model terms and restrictions</a> apply.</p>
     <div class="instructions">
       <h3>How to install</h3>
       <ol>
-        <li>Leave extra storage for installation, voices and temporary audio. Download the full APK from this page or <a href="https://github.com/vijayxprty/talking-books-android/releases/tag/v3.0">GitHub Releases</a>.</li>
-        <li>Open <strong>Talking-Books-3.0.apk</strong> in Downloads. If Android asks, allow this source to install apps only if you trust it. Tap Install. You can switch that permission off again afterwards.</li>
-        <li>Open Talking Books, tap <strong>+</strong> and choose a document. Keep any private edition installed to retain its library.</li>
+        <li>Leave extra storage for installation, voices and temporary audio. Download the full APK from this page or <a href="https://github.com/vijayxprty/talking-books-android/releases/tag/v3.1">GitHub Releases</a>.</li>
+        <li>Open <strong>Talking-Books-3.1.apk</strong> in Downloads. If Android asks, allow this source to install apps only if you trust it. Choose Install for a new copy or Update if you have 3.0. You can switch that permission off again afterwards.</li>
+        <li>Open Talking Books, tap <strong>+</strong> and choose a document. Keep any separate private review edition installed to retain its library.</li>
       </ol>
-      <details><summary>Verify the APK</summary><div><p>File size in bytes &nbsp; <strong>1,765,937,721</strong><br>Package &nbsp; <strong>org.talkingbooks.android</strong></p><p>SHA-256</p><code>09a1665f1bb71646c856a0709e8ad5920215e51ca53cea2f8b05cc794b12a6eb</code></div></details>
+      <details><summary>Verify the APK</summary><div><p>File size in bytes &nbsp; <strong>1,765,941,489</strong><br>Package &nbsp; <strong>org.talkingbooks.android</strong></p><p>SHA-256</p><code>ab46af0d645e4bb508d726172335c962ab6e77249d45ceef5a760679818f1e5a</code></div></details>
+      <details><summary>Previous version · 3.0</summary><div><p><a href="https://github.com/vijayxprty/talking-books-android/releases/download/v3.0/Talking-Books-3.0.apk">Download 3.0 APK</a> · <a href="https://github.com/vijayxprty/talking-books-android/releases/tag/v3.0">Release notes &amp; checksum</a></p><p>Android may block a downgrade. Uninstalling to switch versions can erase your books and reading history.</p></div></details>
+    </div>
+  </section>
+  <section id="support" class="section" aria-labelledby="support-title">
+    <div class="wrap support-inner">
+      <div class="support-note">
+        <div class="story-covers" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="eyebrow">About &amp; support</span>
+        <h2 id="support-title">Support the developer</h2>
+        <p class="byline">Made with love <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C9 18 2 13 2 7.6A5.6 5.6 0 0 1 12 4.2 5.6 5.6 0 0 1 22 7.6C22 13 15 18 12 21Z"/></svg> by <strong>Vijay Mamta Sahani</strong></p>
+        <p>Thank you for listening. If Talking Books has helped you enjoy a favourite story, you can send me a personal gift of any amount. It’s entirely optional. Every feature is free.</p>
+        <p class="support-route">In the app, go to <strong>More → Settings → About &amp; support</strong>.</p>
+        <a class="instagram" href="https://www.instagram.com/momentswithvms/" target="_blank" rel="noopener noreferrer" aria-label="Follow @momentswithvms on Instagram (opens in a new tab)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" stroke="none" fill="currentColor"/></svg>
+          @momentswithvms <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+      <div class="gift">
+        <h3>Send a gift via UPI</h3>
+        <p>Tap or scan the code with a UPI app. Check the recipient and choose your amount before you confirm.</p>
+        <a class="gift-qr" href="upi://pay?pa=jaynishad2010@okhdfcbank&amp;pn=Vijay%20Kumar&amp;aid=uGICAgIDQqveaLw">
+          <img src="assets/support-qr.png" width="228" height="228" alt="Scan or tap to pay Vijay Kumar via UPI" loading="lazy">
+        </a>
+        <p class="payee">Recipient <strong>Vijay Kumar</strong></p>
+        <a class="primary" href="upi://pay?pa=jaynishad2010@okhdfcbank&amp;pn=Vijay%20Kumar&amp;aid=uGICAgIDQqveaLw">Pay via UPI<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="gift-help">On a computer, scan with your phone. If the link doesn’t open, use this UPI ID in your payment app.</p>
+        <div class="upi-row">
+          <span id="upi-id" dir="ltr">jaynishad2010@okhdfcbank</span>
+          <button id="copy-upi" type="button" aria-label="Copy UPI ID" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4.5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v.5"/></svg>Copy</button>
+        </div>
+        <p id="copy-result" role="status" aria-atomic="true"></p>
+      </div>
     </div>
   </section>
 </main>
 <footer><div class="wrap">
   <a href="#top" class="brand"><img src="assets/book.svg" alt="" width="34" height="34">Talking Books</a>
-  <a href="assets/terms.txt">Privacy &amp; licences</a><a href="assets/fraunces-license.txt">Display font</a><a href="https://github.com/vijayxprty/talking-books-android">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a href="#support">About &amp; support</a><a href="assets/terms.txt">Privacy &amp; licences</a><a href="assets/fraunces-license.txt">Display font</a><a href="https://github.com/vijayxprty/talking-books-android">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div></footer>
 </body>
 </html>

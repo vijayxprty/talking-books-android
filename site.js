@@ -1,6 +1,25 @@
 'use strict';
 const samples = {"hindi": {"lang": "hi", "voice": "Voice F3", "source": "Supertonic 3", "pace": "0.85×", "seconds": 18.45, "text": "पहाड़ों के एक छोटे से गाँव में किताबों की एक नन्ही सी दुकान थी।\nहर शाम सूरज ढलते ही मीरा दुकान की खिड़की में एक दीया जलाती थी।\nउसकी सुनहरी रोशनी देखते ही बच्चे समझ जाते थे कि अब कहानी सुनने की बारी आ गई।", "wave": [35, 47, 67, 54, 58, 65, 22, 51, 66, 60, 41, 52, 76, 96, 53, 43, 55, 65, 53, 46, 71, 47, 78, 77, 81, 55, 38, 56, 41, 33, 15, 7, 7, 9, 54, 31, 57, 72, 59, 58, 61, 50, 62, 60, 79, 65, 58, 45, 68, 76, 55, 46, 24, 65, 52, 20, 38, 69, 49, 78, 56, 53, 42, 29, 36, 14, 7, 7, 42, 49, 56, 62, 76, 55, 61, 51, 41, 75, 54, 12, 72, 58, 76, 61, 46, 64, 76, 68, 47, 58, 48, 40, 39, 7, 7, 54, 37, 58, 22, 47, 77, 85, 62, 86, 69, 51, 61, 68, 52, 38, 37, 16]}, "english": {"lang": "en", "voice": "Voice F1", "source": "Supertonic 3", "pace": "0.85×", "seconds": 16.795, "text": "Once upon a time, in a little village high in the mountains, there was a tiny bookshop.\nEvery evening, just as the sun went down, Meera lit a lamp in the window.\nAnd when the children saw its golden glow, they knew it was time for a story.", "wave": [59, 64, 37, 73, 48, 68, 67, 63, 7, 7, 81, 75, 71, 66, 67, 67, 21, 39, 85, 58, 82, 90, 81, 42, 67, 41, 8, 7, 55, 75, 51, 26, 53, 80, 58, 62, 36, 54, 21, 7, 7, 7, 69, 50, 44, 56, 66, 63, 33, 7, 50, 43, 45, 43, 74, 82, 54, 67, 62, 49, 7, 38, 86, 74, 66, 64, 56, 69, 73, 45, 86, 61, 85, 59, 36, 7, 7, 7, 33, 74, 78, 71, 48, 64, 73, 58, 74, 79, 25, 68, 61, 78, 45, 68, 44, 17, 7, 51, 96, 91, 71, 53, 30, 60, 61, 47, 54, 28, 58, 44, 26, 7]}, "punjabi": {"lang": "pa", "voice": "MMS", "source": "Meta MMS Punjabi", "pace": "0.90×", "seconds": 16.269, "text": "ਪਹਾੜਾਂ ਦੇ ਇੱਕ ਨਿੱਕੇ ਜਿਹੇ ਪਿੰਡ ਵਿੱਚ ਕਿਤਾਬਾਂ ਦੀ ਇੱਕ ਛੋਟੀ ਜਿਹੀ ਦੁਕਾਨ ਸੀ।\nਰੋਜ਼ ਸ਼ਾਮ ਨੂੰ ਮੀਰਾ ਦੁਕਾਨ ਦੀ ਖਿੜਕੀ ਵਿੱਚ ਇੱਕ ਦੀਵਾ ਬਾਲਦੀ ਸੀ।\nਦੀਵੇ ਦੀ ਸੁਨਹਿਰੀ ਲੋਅ ਵੇਖ ਕੇ ਬੱਚੇ ਸਮਝ ਜਾਂਦੇ ਸਨ ਕਿ ਹੁਣ ਕਹਾਣੀ ਸੁਣਨ ਦੀ ਵਾਰੀ ਆ ਗਈ।", "wave": [72, 88, 94, 78, 79, 62, 69, 79, 9, 88, 83, 89, 57, 90, 76, 75, 54, 77, 86, 74, 74, 62, 63, 47, 91, 64, 79, 96, 81, 71, 86, 82, 17, 17, 7, 7, 7, 84, 85, 27, 92, 84, 83, 88, 89, 70, 83, 89, 77, 50, 79, 66, 84, 35, 66, 68, 77, 82, 86, 89, 79, 73, 33, 20, 7, 7, 7, 42, 84, 83, 79, 49, 87, 91, 91, 95, 75, 87, 26, 80, 73, 50, 79, 76, 84, 58, 96, 72, 66, 73, 65, 34, 7, 7, 7, 70, 85, 94, 66, 89, 91, 76, 60, 83, 74, 87, 90, 71, 75, 63, 56, 7]}};
 const byId = id => document.getElementById(id);
+const copyUpi = byId('copy-upi');
+if(copyUpi){
+  const upiId = byId('upi-id');
+  const copyResult = byId('copy-result');
+  let clearCopy;
+  copyUpi.hidden=false;
+  copyUpi.addEventListener('click', async ()=>{
+    clearTimeout(clearCopy);
+    copyResult.textContent='';
+    try {
+      await navigator.clipboard.writeText(upiId.textContent.trim());
+      copyResult.textContent='UPI ID copied';
+      clearCopy=setTimeout(()=>{copyResult.textContent='';},4000);
+    } catch {
+      copyResult.textContent='Couldn’t copy automatically. Select the UPI ID above and choose Copy.';
+      window.getSelection()?.selectAllChildren(upiId);
+    }
+  });
+}
 const audio = byId('audio');
 const play = byId('playButton');
 const sample = byId('sample');
@@ -125,7 +144,8 @@ const screens={
   read:'Talking Books reader on Android with passage highlighting and playback controls',
   cast:'Book voices with narrator and character options in Talking Books',
   scan:'Scan result showing the original and translated text',
-  verse:'Shayari mode in Verse Studio'
+  verse:'Shayari mode in Verse Studio',
+  about:'About and support with the developer credit, Instagram profile, QR code, Pay via UPI and Copy controls'
 };
 const panels=document.querySelectorAll('.panels details');
 panels.forEach(panel=>panel.addEventListener('toggle',()=>{

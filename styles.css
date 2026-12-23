@@ -149,6 +149,41 @@ li::marker{font-weight:700;color:var(--violet)}
 .instructions summary{font-size:16px}
 #install details p{margin:0 0 10px}
 code{display:block;overflow-wrap:anywhere;font-size:14px}
+#support{background:linear-gradient(115deg,#f3efff 20%,#fff4e5);overflow-wrap:anywhere}
+.support-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(366px,44%);gap:7%;align-items:center;max-width:1060px}
+.support-note{max-width:490px}
+.story-covers{display:flex;align-items:center;margin:0 0 35px 9px}
+.story-covers i{width:79px;aspect-ratio:2/3;border:3px solid white;border-radius:6px 10px 10px 6px;background:url(assets/bookshop.jpg) center/300% 100%;box-shadow:0 7px 18px #27134329}
+.story-covers i:first-child{background-position:left;transform:rotate(-11deg)}
+.story-covers i+i{margin-left:-17px}
+.story-covers i:nth-child(2){z-index:1;transform:translateY(-7px)}
+.story-covers i:last-child{background-position:right;transform:rotate(11deg)}
+.support-note h2{text-wrap:balance}
+.byline{font-size:17px;margin:22px 0 14px;text-wrap:balance}
+.byline svg{fill:#c73753;stroke:none;width:19px;height:19px;margin:-3px 1px 0}
+.support-route{font-size:14px;line-height:1.6;color:var(--muted);margin-top:16px}.support-route strong{display:block;color:var(--ink)}
+.byline+p{line-height:1.75;color:#514961;max-width:405px}
+.instagram{display:inline-flex;align-items:center;gap:10px;margin-top:19px;min-height:48px;text-decoration:none;font-weight:700;color:var(--deep)}
+.instagram:hover{text-decoration:underline}
+.instagram svg:last-child{width:17px;height:17px}
+.gift{background:white;border-radius:28px;border:1px solid #e6deeb;text-align:center;padding:32px clamp(20px,3vw,39px) 19px;box-shadow:0 18px 50px #46296810}
+.gift h3{font-size:29px}
+.gift h3+p,.gift-help{font-size:15px;color:var(--muted);margin-top:11px}
+.gift-qr{display:block;width:min(238px,100%);background:white;margin:18px auto 13px;padding:4px;border-radius:20px;border:1px solid #d9ceea}
+.gift-qr:hover{border-color:var(--violet)}
+.gift-qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.payee{font-size:14px;color:var(--muted)}
+.payee strong{color:var(--ink);font-size:16px;margin-left:6px}
+.gift .primary{margin:17px auto 0;width:100%;justify-content:center;padding:15px}
+.gift .primary svg{width:20px;height:20px}
+.gift-help{font-size:14px;margin:19px auto 9px}
+.upi-row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;align-items:center}
+#upi-id{font-weight:700;font-size:15px;-webkit-user-select:all;user-select:all}
+#copy-upi:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--lilac);color:var(--deep);font-size:14px;font-weight:700;border-radius:30px;padding:9px 13px;min-height:44px}
+#copy-upi[hidden]{display:none}
+#copy-upi:not([hidden]):hover{background:#e5daff}
+#copy-upi svg{width:17px;height:17px}
+#copy-result{min-height:22px;margin-top:6px;color:var(--deep);font-size:13px;font-weight:700}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{gap:30px;padding:37px 0;font-size:14px;color:var(--muted);flex-wrap:wrap}
 footer .brand{font-size:19px;margin-right:auto;color:var(--ink);gap:9px}
@@ -207,6 +242,8 @@ footer .brand{font-size:19px;margin-right:auto;color:var(--ink);gap:9px}
   .tour-copy{width:56%}
   .panels summary,.questions summary{font-size:17px;padding:18px 0}
   .faq-inner{grid-template-columns:1fr 1.8fr}
+  .support-inner{gap:4%}
+  .gift{padding-inline:20px}
 }
 @media(max-width:760px){
   .bar{height:68px;gap:12px}
@@ -240,6 +277,15 @@ footer .brand{font-size:19px;margin-right:auto;color:var(--ink);gap:9px}
   td,th,th:first-child{padding:14px 6px;font-size:14px}
   footer .wrap{gap:23px;font-size:13px}
   footer .brand{width:100%}
+  .support-inner{grid-template-columns:minmax(0,1fr);gap:25px;justify-items:center}
+  .support-note{text-align:center}
+  .byline+p{margin:auto}
+  .story-covers{justify-content:center;margin:0 0 28px}
+  .story-covers i{width:60px}
+  .gift{width:min(100%,430px);border-radius:22px;padding:24px 18px 9px}
+  .gift h3{font-size:26px}
+  .byline{margin:16px 0 12px;font-size:16px}
+  .instagram{margin-top:9px}
 }
 @media(max-width:620px){
   .wrap{width:89%}
@@ -291,14 +337,14 @@ footer .brand{font-size:19px;margin-right:auto;color:var(--ink);gap:9px}
   .scrub{height:36px}
   .hero .wrap{padding-top:31px}
   .hero p{text-wrap:pretty;max-width:340px}
-  .meta{gap:5px}
+  .meta{gap:5px;justify-content:center;flex-wrap:wrap}
   footer .wrap{gap:16px}
 }
 @media(max-width:365px){
   .cover{display:none}
   .bar .git{font-size:0;gap:0}
   .track h2{font-size:14px}
-  .meta{font-size:12px}
+  .meta{font-size:12px;gap:4px;justify-content:center;flex-wrap:wrap}
   .player{padding:13px}
   td,th,th:first-child{font-size:12px;padding:13px 3px}
   .hero p{font-size:15px}
